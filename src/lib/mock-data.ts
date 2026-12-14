@@ -44,6 +44,166 @@ export interface RoomStatus {
   currentService?: string
 }
 
+export interface YesterdayNote {
+  type:
+    | "client-visit"
+    | "package-sold"
+    | "gift-card"
+    | "stockout"
+    | "phone-call"
+    | "service-note"
+    | "maintenance"
+    | "equipment-alert"
+    | "expiring-product"
+    | "follow-up"
+    | "product-request"
+  time?: string
+  detail: string
+  flagged?: boolean
+}
+
+export const yesterdayNotes: YesterdayNote[] = [
+  {
+    type: "client-visit",
+    time: "10:15 AM",
+    detail: "Sarah Mitchell came in for her monthly HydraFacial. Mentioned her daughter's wedding is in March — interested in a bridal party package (6 people). Greg has the details.",
+    flagged: true,
+  },
+  {
+    type: "client-visit",
+    time: "11:00 AM",
+    detail: "New walk-in: Karen Lowe. Did a Cryo session, loved it. Asked about membership options. Jordan took her email.",
+  },
+  {
+    type: "client-visit",
+    time: "2:30 PM",
+    detail: "Tom Bradley — regular Cryo client. Mentioned lower back has been tight. Suggested he book a chiropractic session with Dr. Perry.",
+  },
+  {
+    type: "package-sold",
+    time: "1:30 PM",
+    detail: "David Chen purchased the Longevity Package (10x HbOT sessions) — $2,400. Paid in full. First session was yesterday, 9 remaining.",
+  },
+  {
+    type: "package-sold",
+    time: "3:00 PM",
+    detail: "Lisa Park bought the Glow Series (4x HydraFacial + 2x PCA Peel) — $1,100. Scheduled first session for next Tuesday.",
+  },
+  {
+    type: "gift-card",
+    time: "2:15 PM",
+    detail: "$250 gift card sold to Michael Torres for his wife. Physical card — she'll be calling to book. Name: Elena Torres.",
+    flagged: true,
+  },
+  {
+    type: "gift-card",
+    time: "4:00 PM",
+    detail: "$100 e-gift card purchased online. Recipient: Jennifer Walsh (jennifer.walsh@gmail.com). Auto-delivered.",
+  },
+  {
+    type: "stockout",
+    detail: "Ran out of CR Vitamin C Serum mid-afternoon. Had to substitute with the HA Booster for Rachel Nguyen's post-peel routine. She was fine with it but prefers the Vitamin C. Reorder is urgent.",
+    flagged: true,
+  },
+  {
+    type: "stockout",
+    detail: "Down to last 2 HydraFacial Activ4 vials. Greg used one for Sarah Mitchell's session. One left for today — need that reorder ASAP.",
+    flagged: true,
+  },
+  {
+    type: "phone-call",
+    time: "9:45 AM",
+    detail: "Call from Serenbe community office — they're planning a wellness fair in January. Want Creek Retreat to have a booth. Need to respond by Dec 20.",
+    flagged: true,
+  },
+  {
+    type: "phone-call",
+    time: "11:30 AM",
+    detail: "PCA rep called back re: Sensi Peel backorder. Shipping next Wednesday. 10 units incoming.",
+  },
+  {
+    type: "phone-call",
+    time: "2:00 PM",
+    detail: "Anita Desai's husband called to book a couples Wellness Circuit for their anniversary. Wants Dec 28, late morning. Check availability with Britni.",
+  },
+  {
+    type: "maintenance",
+    detail: "Treatment Room 2 sink has a slow drain. Jordan put in a maintenance request with Serenbe facilities. Follow up if not fixed by EOD today.",
+    flagged: true,
+  },
+  {
+    type: "maintenance",
+    detail: "Wellness Circuit Room — left treadmill belt is squeaking. Not urgent but should schedule maintenance this week.",
+  },
+  {
+    type: "equipment-alert",
+    detail: "Front door smart lock battery is low — showing 12%. Replace CR2 batteries today before it dies. Spare set is in the supply closet.",
+    flagged: true,
+  },
+  {
+    type: "equipment-alert",
+    detail: "Cryo Chamber nitrogen at 65 liters (par is 40, so we're fine), but usage was heavier than usual yesterday. Worth monitoring through the week.",
+  },
+  {
+    type: "equipment-alert",
+    detail: "HbOT chamber pressure gauge was reading slightly low at end of day. Britni recalibrated and it's normal now — watch it during the first session today.",
+    flagged: true,
+  },
+  {
+    type: "expiring-product",
+    detail: "CR Retinol Night Complex — 3 units expire Jan 15. Put on a 20% holiday sale or bundle with the Vitamin C Serum to move them.",
+    flagged: true,
+  },
+  {
+    type: "expiring-product",
+    detail: "PCA Sensi Peel Solution — 2 applications expire Jan 31. Use for today's bookings first (Rachel Nguyen's appointment is a PCA peel).",
+  },
+  {
+    type: "expiring-product",
+    detail: "Nootropic Stack Focus Blend — 5 bottles expire Feb 10. Consider a January bundle promo.",
+  },
+  {
+    type: "follow-up",
+    detail: "Sarah Mitchell (HydraFacial) — VIP, came in yesterday. Check in on how her skin is feeling. Mention the bridal party package idea.",
+    flagged: true,
+  },
+  {
+    type: "follow-up",
+    detail: "Karen Lowe (first-time Cryo walk-in) — Send welcome email with Cryo aftercare tips and a 15% off next visit code.",
+    flagged: true,
+  },
+  {
+    type: "follow-up",
+    detail: "David Chen (first HbOT session) — Quick text to see how he felt after his first session. Remind him of the ear equalization tips.",
+  },
+  {
+    type: "follow-up",
+    detail: "Rachel Nguyen (PCA Peel) — Sensitive skin protocol was used. Check if any redness or irritation today.",
+    flagged: true,
+  },
+  {
+    type: "follow-up",
+    detail: "Tom Bradley (Cryo) — Mentioned lower back tightness. Send a note suggesting a chiropractic add-on with Dr. Perry.",
+  },
+  {
+    type: "product-request",
+    time: "11:45 AM",
+    detail: "Client: Maria Gonzalez (📱 470-555-0193) — Asked for SkinCeuticals C E Ferulic serum. We don't carry it. Closest alternative: CR Vitamin C Serum (currently out of stock). Recommend ordering 6 units of CR Vitamin C and texting her when it's back.",
+    flagged: true,
+  },
+  {
+    type: "product-request",
+    time: "3:15 PM",
+    detail: "Client: James Whitfield (📱 404-555-0287, VIP) — Wants the iS Clinical Active Serum. Not in our product line. High-margin item — consider adding to inventory. Order decision: YES, order 4 units trial. Text James when it arrives.",
+    flagged: true,
+  },
+  {
+    type: "product-request",
+    time: "4:30 PM",
+    detail: "Client: walk-in, didn't leave name — Asked for CBD recovery balm for post-cryo. We don't carry topical CBD. Worth exploring? Jordan noted the request.",
+  },
+]
+
 export const staff: StaffMember[] = [
   {
     name: "Greg Kasparian",

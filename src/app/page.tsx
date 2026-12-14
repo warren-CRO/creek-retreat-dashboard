@@ -7,7 +7,9 @@ import {
   inventory,
   tasks,
   rooms,
+  yesterdayNotes,
 } from "@/lib/mock-data"
+import type { YesterdayNote } from "@/lib/mock-data"
 import { generateBriefing } from "@/lib/ai-briefing"
 
 const statusColors = {
@@ -37,6 +39,36 @@ const roomStatusStyles = {
   maintenance: "bg-red-500/20 text-red-400 border-red-700/30",
 } as const
 
+const noteTypeConfig: Record<
+  YesterdayNote["type"],
+  { icon: string; label: string; color: string }
+> = {
+  "client-visit": { icon: "👤", label: "Client Visit", color: "text-sky-400" },
+  "package-sold": { icon: "📦", label: "Package Sold", color: "text-emerald-400" },
+  "gift-card": { icon: "🎁", label: "Gift Card", color: "text-purple-400" },
+  stockout: { icon: "🚨", label: "Stockout", color: "text-red-400" },
+  "phone-call": { icon: "📞", label: "Phone Call", color: "text-amber-400" },
+  "service-note": { icon: "🔧", label: "Service Note", color: "text-zinc-400" },
+  maintenance: { icon: "🛠️", label: "Maintenance", color: "text-orange-400" },
+  "equipment-alert": { icon: "⚡", label: "Equipment Alert", color: "text-yellow-400" },
+  "expiring-product": { icon: "⏰", label: "Expiring Soon", color: "text-rose-400" },
+  "follow-up": { icon: "💬", label: "Follow-Up", color: "text-teal-400" },
+  "product-request": { icon: "🛒", label: "Product Request", color: "text-pink-400" },
+}
+
+const dataSources = [
+  { name: "Jane App", status: "csv-import" as const, lastSync: "Dec 12, 6:02 PM" },
+  { name: "GoHighLevel", status: "connected" as const, lastSync: "Dec 13, 9:31 AM" },
+  { name: "Shopify", status: "connected" as const, lastSync: "Dec 13, 9:28 AM" },
+] as const
+
+const dataSourceStatusStyles = {
+  connected: "bg-emerald-500",
+  "csv-import": "bg-amber-500",
+  disconnected: "bg-red-500",
+  syncing: "bg-sky-500",
+} as const
+
 export default function Dashboard() {
   const [todayDate, setTodayDate] = useState("")
   useEffect(() => {
@@ -61,6 +93,7 @@ export default function Dashboard() {
   const [activeTab, setActiveTab] = useState<
     "tasks" | "inventory" | "rooms"
   >("tasks")
+  const [recapFilter, setRecapFilter] = useState<YesterdayNote["type"] | "all">("all")
 
   function toggleTask(id: string) {
     setTaskList((prev) =>
@@ -93,13 +126,23 @@ export default function Dashboard() {
               </p>
             </div>
           </div>
-          <div className="text-right">
-            <p className="text-sm font-medium text-zinc-300">
-              {todayDate}
-            </p>
-            <p className="text-xs text-zinc-500">
-              {appointments.length} appointments · {staff.filter((s) => s.status !== "off-today").length} staff on
-            </p>
+          <div className="flex items-center gap-6">
+            <div className="flex items-center gap-3">
+              {dataSources.map((ds) => (
+                <div key={ds.name} className="flex items-center gap-1.5">
+                  <div className={`w-1.5 h-1.5 rounded-full ${dataSourceStatusStyles[ds.status]}`} />
+                  <span className="text-[10px] text-zinc-500">{ds.name}</span>
+                </div>
+              ))}
+            </div>
+            <div className="text-right">
+              <p className="text-sm font-medium text-zinc-300">
+                {todayDate}
+              </p>
+              <p className="text-xs text-zinc-500">
+                {appointments.length} appointments · {staff.filter((s) => s.status !== "off-today").length} staff on
+              </p>
+            </div>
           </div>
         </div>
       </header>
@@ -141,6 +184,104 @@ export default function Dashboard() {
                   </p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Yesterday's Recap */}
+        <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
+          <div className="px-6 py-4 border-b border-zinc-800/60 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-amber-600/20 flex items-center justify-center">
+                <span className="text-amber-400 text-sm">📋</span>
+              </div>
+              <div>
+                <h2 className="text-sm font-semibold text-zinc-200">
+                  Yesterday&apos;s Recap
+                </h2>
+                <p className="text-xs text-zinc-500">
+                  {yesterdayNotes.filter((n) => n.flagged).length} flagged items · {yesterdayNotes.length} total notes
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Filter chips */}
+          <div className="px-6 pt-4 pb-2 flex gap-2 flex-wrap">
+            <button
+              onClick={() => setRecapFilter("all")}
+              className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold uppercase tracking-wider transition-all ${
+                recapFilter === "all"
+                  ? "bg-zinc-700/60 text-zinc-100"
+                  : "text-zinc-500 hover:text-zinc-300 bg-zinc-800/40"
+              }`}
+            >
+              All ({yesterdayNotes.length})
+            </button>
+            {(Object.keys(noteTypeConfig) as YesterdayNote["type"][])
+              .filter((type) => yesterdayNotes.some((n) => n.type === type))
+              .map((type) => {
+                const count = yesterdayNotes.filter((n) => n.type === type).length
+                const cfg = noteTypeConfig[type]
+                return (
+                  <button
+                    key={type}
+                    onClick={() => setRecapFilter(type)}
+                    className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold uppercase tracking-wider transition-all ${
+                      recapFilter === type
+                        ? "bg-zinc-700/60 text-zinc-100"
+                        : "text-zinc-500 hover:text-zinc-300 bg-zinc-800/40"
+                    }`}
+                  >
+                    {cfg.icon} {cfg.label} ({count})
+                  </button>
+                )
+              })}
+          </div>
+
+          {/* Notes list */}
+          <div className="px-6 pb-4">
+            <div className="space-y-2">
+              {yesterdayNotes
+                .filter((n) => recapFilter === "all" || n.type === recapFilter)
+                .sort((a, b) => (a.flagged === b.flagged ? 0 : a.flagged ? -1 : 1))
+                .map((note, i) => {
+                  const cfg = noteTypeConfig[note.type]
+                  return (
+                    <div
+                      key={i}
+                      className={`rounded-xl border px-4 py-3 transition-colors ${
+                        note.flagged
+                          ? "border-amber-800/40 bg-amber-950/20"
+                          : "border-zinc-800/40 bg-zinc-900/30"
+                      }`}
+                    >
+                      <div className="flex items-start gap-3">
+                        <span className="text-base flex-shrink-0 mt-0.5">{cfg.icon}</span>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className={`text-[10px] font-bold uppercase tracking-wider ${cfg.color}`}>
+                              {cfg.label}
+                            </span>
+                            {note.time && (
+                              <span className="text-[10px] text-zinc-600 font-mono">
+                                {note.time}
+                              </span>
+                            )}
+                            {note.flagged && (
+                              <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-700/30">
+                                Action needed
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-zinc-300 leading-relaxed">
+                            {note.detail}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )
+                })}
             </div>
           </div>
         </section>
