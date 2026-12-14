@@ -505,6 +505,107 @@ export const tasks: Task[] = [
   },
 ]
 
+export interface Promotion {
+  title: string
+  description: string
+  discount: string
+  validThrough: string
+  services: string[]
+  ghlAutomation: string
+  talkingPoint: string
+}
+
+export interface UpcomingClass {
+  title: string
+  date: string
+  time: string
+  instructor: string
+  spotsLeft: number
+  totalSpots: number
+  description: string
+  idealFor: string[]
+  ghlAutomation: string
+  talkingPoint: string
+}
+
+export const promotions: Promotion[] = [
+  {
+    title: "Holiday Glow Package",
+    description: "HydraFacial Signature + PCA Peel Combo at a bundled rate. Perfect holiday gift or pre-event prep.",
+    discount: "20% off ($180 → $144)",
+    validThrough: "Dec 31, 2026",
+    services: ["HydraFacial Signature", "PCA Medical-Grade Peel"],
+    ghlAutomation: "holiday-glow-promo",
+    talkingPoint: "Great for anyone booking a HydraFacial or peel today — mention the holiday bundle and save them 20%. If interested, we can text them the booking link.",
+  },
+  {
+    title: "New Year Longevity Kickstart",
+    description: "5-session HbOT package for clients who want to start January with a wellness commitment.",
+    discount: "Buy 5, get 1 free ($1,200 → saves $240)",
+    validThrough: "Jan 15, 2027",
+    services: ["HbOT Session (60 min)", "HbOT Session (90 min)"],
+    ghlAutomation: "ny-longevity-kickstart",
+    talkingPoint: "Anyone doing HbOT today — mention the January kickstart deal. Buy 5 sessions now, get a 6th free. Auto-text goes out if they want to think about it.",
+  },
+  {
+    title: "Cryo + Chiro Recovery Bundle",
+    description: "Combine Cryotherapy with a Chiropractic Adjustment in the same visit. Ideal for pain relief and recovery clients.",
+    discount: "15% off combo ($95 → $81)",
+    validThrough: "Ongoing",
+    services: ["Cryotherapy", "Chiropractic Adjustment"],
+    ghlAutomation: "cryo-chiro-bundle",
+    talkingPoint: "For Cryo or Chiro clients: ask if they've tried combining both in one visit. 15% off when booked together. Text the offer if they want to try it next time.",
+  },
+  {
+    title: "Retinol Closeout – 20% Off",
+    description: "CR Retinol Night Complex — 3 units expiring Jan 15. Clearance pricing to move inventory.",
+    discount: "20% off ($68 → $54)",
+    validThrough: "Until sold out",
+    services: [],
+    ghlAutomation: "retinol-closeout",
+    talkingPoint: "Mention to anyone buying skincare today — we have Retinol Night Complex at 20% off, limited stock. Good stocking stuffer or add-on to their order.",
+  },
+]
+
+export const upcomingClasses: UpcomingClass[] = [
+  {
+    title: "Introduction to Biohacking",
+    date: "Wed, Dec 18",
+    time: "6:00 PM – 7:30 PM",
+    instructor: "Britni Denney",
+    spotsLeft: 6,
+    totalSpots: 12,
+    description: "Overview of Cryo, HbOT, and Wellness Circuit — what they do, who they're for, and how to build a personal protocol.",
+    idealFor: ["First-time visitors", "Cryo clients", "HbOT clients", "Walk-ins"],
+    ghlAutomation: "biohacking-intro-invite",
+    talkingPoint: "Great for anyone curious about our longevity services. Free intro class this Wednesday — mention it to first-timers and walk-ins. Text invite goes out on interest.",
+  },
+  {
+    title: "Skincare Masterclass: Winter Routine",
+    date: "Sat, Dec 21",
+    time: "10:00 AM – 11:30 AM",
+    instructor: "Greg Kasparian",
+    spotsLeft: 3,
+    totalSpots: 8,
+    description: "Greg walks through building a winter skincare routine with Creek Retreat's product line. Includes product samples and 10% off retail purchases that day.",
+    idealFor: ["HydraFacial clients", "Skincare buyers", "PCA Peel clients"],
+    ghlAutomation: "skincare-masterclass-invite",
+    talkingPoint: "Only 3 spots left — mention to anyone getting a facial or buying skincare. Greg is teaching it. They get 10% off retail that day too. Almost full.",
+  },
+  {
+    title: "Couples Wellness Night",
+    date: "Sat, Dec 28",
+    time: "5:00 PM – 7:00 PM",
+    instructor: "Britni Denney & Greg Kasparian",
+    spotsLeft: 4,
+    totalSpots: 6,
+    description: "Guided couples experience: Cryo circuit, partner stretching, HydraFacial minis. Wine and light bites included. $150/couple.",
+    idealFor: ["Couples", "Gift card holders", "Anniversary/date night"],
+    ghlAutomation: "couples-wellness-invite",
+    talkingPoint: "Perfect for anyone mentioning date night, anniversaries, or holiday plans with their partner. 4 couples spots left. Text them the signup link if interested.",
+  },
+]
+
 export const rooms: RoomStatus[] = [
   {
     name: "Treatment Room 1",

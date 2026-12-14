@@ -8,6 +8,8 @@ import {
   tasks,
   rooms,
   yesterdayNotes,
+  promotions,
+  upcomingClasses,
 } from "@/lib/mock-data"
 import type { YesterdayNote } from "@/lib/mock-data"
 import { generateBriefing } from "@/lib/ai-briefing"
@@ -184,6 +186,125 @@ export default function Dashboard() {
                   </p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Today's Promotions & Upcoming Classes */}
+        <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
+          <div className="px-6 py-4 border-b border-zinc-800/60 flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-emerald-600/20 flex items-center justify-center">
+              <span className="text-emerald-400 text-sm">🎯</span>
+            </div>
+            <div>
+              <h2 className="text-sm font-semibold text-zinc-200">
+                Today&apos;s Playbook
+              </h2>
+              <p className="text-xs text-zinc-500">
+                Promotions and classes to mention to every guest · Text via GoHighLevel on interest
+              </p>
+            </div>
+          </div>
+
+          <div className="px-6 py-5 space-y-5">
+            {/* Active Promotions */}
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">
+                Active Promotions
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {promotions.map((promo, i) => (
+                  <div
+                    key={i}
+                    className="rounded-xl border border-emerald-800/30 bg-emerald-950/20 px-4 py-3"
+                  >
+                    <div className="flex items-start justify-between mb-2">
+                      <h4 className="text-sm font-semibold text-emerald-300">
+                        {promo.title}
+                      </h4>
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-700/30 flex-shrink-0 ml-2">
+                        {promo.discount}
+                      </span>
+                    </div>
+                    <p className="text-xs text-zinc-400 mb-2">
+                      {promo.description}
+                    </p>
+                    <div className="rounded-lg bg-zinc-900/60 border border-zinc-800/40 px-3 py-2 mb-2">
+                      <p className="text-xs text-zinc-300 leading-relaxed">
+                        <span className="text-amber-400 font-semibold">Say:</span>{" "}
+                        {promo.talkingPoint}
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] text-zinc-600">
+                        Valid through {promo.validThrough}
+                      </span>
+                      <span className="text-[10px] text-sky-400 flex items-center gap-1">
+                        📱 GHL: {promo.ghlAutomation}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Upcoming Classes */}
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">
+                Upcoming Classes & Events
+              </h3>
+              <div className="space-y-3">
+                {upcomingClasses.map((cls, i) => (
+                  <div
+                    key={i}
+                    className="rounded-xl border border-violet-800/30 bg-violet-950/20 px-4 py-3"
+                  >
+                    <div className="flex items-start justify-between mb-2">
+                      <div>
+                        <h4 className="text-sm font-semibold text-violet-300">
+                          {cls.title}
+                        </h4>
+                        <p className="text-xs text-zinc-500 mt-0.5">
+                          {cls.date} · {cls.time} · {cls.instructor}
+                        </p>
+                      </div>
+                      <span
+                        className={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg flex-shrink-0 ml-2 border ${
+                          cls.spotsLeft <= 3
+                            ? "bg-amber-500/20 text-amber-400 border-amber-700/30"
+                            : "bg-violet-500/20 text-violet-400 border-violet-700/30"
+                        }`}
+                      >
+                        {cls.spotsLeft}/{cls.totalSpots} spots
+                      </span>
+                    </div>
+                    <p className="text-xs text-zinc-400 mb-2">
+                      {cls.description}
+                    </p>
+                    <div className="rounded-lg bg-zinc-900/60 border border-zinc-800/40 px-3 py-2 mb-2">
+                      <p className="text-xs text-zinc-300 leading-relaxed">
+                        <span className="text-amber-400 font-semibold">Say:</span>{" "}
+                        {cls.talkingPoint}
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex gap-1.5 flex-wrap">
+                        {cls.idealFor.map((tag) => (
+                          <span
+                            key={tag}
+                            className="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800/60 text-zinc-400 border border-zinc-700/30"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="text-[10px] text-sky-400 flex items-center gap-1 flex-shrink-0 ml-2">
+                        📱 GHL: {cls.ghlAutomation}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
